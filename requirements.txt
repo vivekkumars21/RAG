@@ -1,0 +1,29 @@
+# LLM / Hugging Face
+huggingface-hub
+transformers
+sentence-transformers
+
+# RAG / LangChain
+langchain
+langchain-community
+langchain-huggingface
+langchain-text-splitters
+
+# Vector Database
+faiss-cpu
+
+# Document Loading
+pypdf
+python-docx
+
+# Backend / API
+fastapi
+uvicorn
+python-dotenv
+
+# Data Processing
+numpy
+pandas
+
+# Optional UI
+streamlit
