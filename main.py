@@ -1,8 +1,8 @@
 from dotenv import load_dotenv
-from langchain_core.prompts import ChatMessagePromptTemplate
 from langchain_community.vectorstores import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_mistralai import ChatMistralAI
+from langchain_core.prompts import PromptTemplate
 
 load_dotenv()
 
@@ -10,15 +10,13 @@ embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-
 
 vectorstore = Chroma(persist_directory="chroma_db", embedding_function=embeddings)
 
-retriver = vectorstore.as_retriever(
+retriever = vectorstore.as_retriever(
     search_type="mmr", search_kwargs={"k": 4, "fetch_k": 10, "lambda_mult": 0.5}
 )
 
 
 llm = ChatMistralAI(model_name="mistral-small-2506")
 
-
-from langchain_core.prompts import PromptTemplate
 
 prompt = PromptTemplate.from_template("""You are a helpful assistant.
 Use the following pieces of context to answer the question.
@@ -41,7 +39,7 @@ while True:
     query = input("Enter your query:")
     if query == "0":
         break
-    docs = retriver.invoke(query)
+    docs = retriever.invoke(query)
 
     context = "\n\n".join([doc.page_content for doc in docs])
 
